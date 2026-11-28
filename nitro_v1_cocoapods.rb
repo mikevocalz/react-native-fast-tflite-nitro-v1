@@ -214,5 +214,12 @@ module NitroV1CocoaPods
     s.swift_version = "6.0"
     s.script_phases = Array(s.attributes_hash["script_phases"]) + [drop_swift_submodule_phase]
     s.dependency "NitroModules"
+
+    # React Native's helper for third-party pods: the React/Fabric/Yoga
+    # dependencies and header paths (Headers/Private/Yoga among them) that
+    # nitrogen's generated view components need. It merges into the
+    # pod_target_xcconfig set above. Defined by react_native_pods.rb, which
+    # every React Native Podfile loads.
+    install_modules_dependencies(s) if defined?(install_modules_dependencies)
   end
 end
