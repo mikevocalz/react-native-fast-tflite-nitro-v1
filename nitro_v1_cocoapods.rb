@@ -136,7 +136,7 @@ module NitroV1CocoaPods
       "#{gen}/shared/c++/**/*.cpp",
       "#{apple_cxx}/**/*.cpp",
       "#{gen}/apple/swift/**/*.swift",
-      "#{gen}/apple/c++/**/*.cpp",
+      "#{gen}/apple/c++/**/*.{cpp,mm}",
       "#{gen}/apple/*.{cpp,mm}",
     ] + swift_sources.map { |p| dir_glob.(p, "swift") } +
       cxx_sources.map { |p| dir_glob.(p, "c,cc,cpp,m,mm") }
